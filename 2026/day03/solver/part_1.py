@@ -3,8 +3,8 @@ from solver import utils
 def solve(input_file: str):
     print()
     lines = [[ y for y in x] for x in utils.read_lines(input_file)]
-    for line in lines:
-        print(line)
+    # for line in lines:
+    #     print(line)
 
     corners = []
     grid_size = len(lines)
@@ -14,7 +14,7 @@ def solve(input_file: str):
                 corners.append((y,x))
 
 
-    print(corners)
+    # print(corners)
     squares = []
     for corner in corners:
         to_check = []
@@ -34,5 +34,5 @@ def solve(input_file: str):
                 squares.append(square)
 
 
-    print("Found", len(squares), squares)
+    # print("Found", len(squares), squares)
     return len(squares)
