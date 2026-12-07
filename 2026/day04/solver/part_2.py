@@ -37,6 +37,7 @@ def check_instructions(instruction, pattern, chars):
         subbed = "".join(instruction_)
         if not subbed.startswith(pattern):
             continue
+
         i = 0
         while subbed.startswith(pattern) and i < 10000:
             subbed = subbed.replace(pattern, "", 1)
@@ -81,7 +82,7 @@ def check_split(chars, instruction, length):
             mapping[k].remove("?")
 
     if all(len(v) == 1 for v in mapping.values()):
-        print("FOUND")
+        # print("FOUND")
         return "".join(str(*x) for x in mapping.values())
     return False
 
@@ -103,14 +104,14 @@ def solve(input_file: str):
 
     required_instructions = []
     for line in lines:
-        print()
+        # print()
         # print(line)
 
         required_instructions.append(find_shortest(line))
 
     total = 0 
     for i, inst in enumerate(required_instructions):
-        print(len(inst), lines[i], inst, total)
+        # print(len(inst), lines[i], inst, total)
         total += len(inst)
     # print(len(lines))
     return total

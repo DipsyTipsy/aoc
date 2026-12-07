@@ -55,7 +55,7 @@ def find_shortest(line):
     chars = set((x for x in line if x != "?"))
     if len(chars) == 0:
         chars = {"r"}
-    print(chars)
+    # print(chars)
 
     for i in range(len(chars), len(line)+1):
         perm = product(chars, repeat=i)
@@ -66,7 +66,7 @@ def find_shortest(line):
             # print(subbed, pattern_)
 
             if len(subbed) == 0:
-                print("Shortest:", pattern_, i)
+                # print("Shortest:", pattern_, i)
                 return pattern_
 
 def solve(input_file: str):
@@ -75,15 +75,15 @@ def solve(input_file: str):
 
     required_instructions = []
     for line in lines:
-        print()
-        print(line)
+        # print()
+        # print(line)
 
         required_instructions.append(find_shortest(line))
 
     total = 0 
     for i, inst in enumerate(required_instructions):
-        print(len(inst), lines[i], inst, total)
+        # print(len(inst), lines[i], inst, total)
         total += len(inst)
-    print(len(lines))
+    # print(len(lines))
     return total
 
