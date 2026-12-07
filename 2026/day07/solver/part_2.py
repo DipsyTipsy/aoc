@@ -1,19 +1,27 @@
 from solver import utils
 import re
-
+from collections import defaultdict
 
 def increment(from_, amount):
     return (from_[0]+amount[0], from_[1]+amount[1])
+
+def decrement(from_, amount):
+    return (from_[0]-amount[0], from_[1]-amount[1])
 
 def between(from_, to_):
     dy,dx = (to_[0]-from_[0], to_[1]-from_[1])
     return (from_[0]+int(dy/2), from_[1]+int(dx/2))
 
-def solve(input_file: str):
+def in_between(from_, to_):
+    dy,dx = (to_[0]-from_[0], to_[1]-from_[1])
+    print("IN BETWEEN", dy,dx)
+    return (from_[0]+int(dy/2), from_[1]+int(dx/2))
+
+def solve(input_file: str, target="X"):
     lines = utils.read_lines(input_file)
     print()
 
-    locations = {}
+    locations = defaultdict(list)
     for line in lines:
         print(line)
         pos = None
@@ -32,81 +40,29 @@ def solve(input_file: str):
             args = [pos]
             print(pos)
 
-        locations[cur] = [operation, args]
+        locations[cur].append([operation, args])
 
 
+    new_locations = defaultdict(list)
+    for location, points in locations.items():
+        # print()
+        # print(location, points)
+        for func, args in points:
+            # print(func, args)
+            for arg in args:
+                if isinstance(arg, str):
+                    if not arg in locations:
+                        new_args = [location] + [x for x in args if not x==arg]
+                        if func == between:
+                            new_locations[arg].append([in_between, new_args])
+                        elif func == increment:
+                            new_locations[arg].append([decrement, new_args])
+                        if arg == "X":
+                            print("X", new_args, args)
+                else:
+                    new_locations[location].append([func, args])
 
-    print(locations)
-    print()
-    print("Finding value of X")
+    # for location, points in new_locations.items():
+    #     print(location, points)
 
-
-    for i in range(1000):
-        print()
-        print("## NEW loop", i)
-        for k,v in locations.items():
-            print(k,v)
-
-        new_locations = {}
-        for location in locations:
-            if not location in locations:
-                continue
-            op, args = locations[location]
-            if not op:
-                continue
-            print()
-            print("Loc", location, "Op", op, "Args", args)
-            if all(isinstance(x, tuple) for x in args):
-                print("Everything is ready")
-
-                new_args = [op(*args)]
-                op = None
-                print(new_args)
-            else:
-                new_args = []
-                for arg in args:
-                    if isinstance(arg, str):
-                        if not arg in locations:
-                            new_args.append(arg)
-                            new_locations[arg] = [None, ["Whut"]]
-                            continue
-                        elif val := locations[arg]:
-                            print(val)
-                            if not val[0]:
-                                print("Value", val[1][0])
-                                new_args.append(val[1][0])
-                            else:
-                                new_args.append(arg)
-                            # if isinstance(val, tuple):
-                            #     print("THIS WORKS", val)
-                            #     new_args.append(val)
-                            # else:
-                            #     new_args.append(arg)
-                        else:
-                            new_args.append(arg)
-
-                        # new_val = locations[arg]
-                        # if not new_val[0]:
-                        #     new_args.append(new_val[1][0])
-                        # else:
-                        #     new_args.append(new_val)
-                        # print(arg, "->", new_val)
-                    else:
-                        new_args.append(arg)
-
-            print("New args", new_args)
-            new_locations[location] = [op, new_args]
-
-        locations = new_locations
-        
-
-        print("SHOVEL:", locations["X"])
-        if not locations["X"][0]:
-            print("FOUND X", i) 
-            break
-
-    print(locations["HVQP"])
-    print(locations["JVC"])
-
-    return locations["X"][1][0]
-
+    print(new_locations["X"])
